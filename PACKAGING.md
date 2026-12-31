@@ -30,3 +30,9 @@ pip install pyinstaller
 pyinstaller --onefile --name memory-vault --paths src pack_entry.py
 # 产物在 dist/ 下
 ```
+
+## 图形窗口
+
+- 双击 exe（无参数）打开 tkinter 图形窗口，填字段点按钮即可用；Windows 打包带 `--windowed`，无黑框。
+- 带参数运行（如 `memory-vault-windows.exe --help`）仍走原命令行，输出显示在控制台。
+- 源码：双击 `start-windows.bat` / `start-mac.command` 或 `./start-linux.sh` 打开窗口；加参数则走命令行。

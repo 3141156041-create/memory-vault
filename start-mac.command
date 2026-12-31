@@ -8,7 +8,7 @@ if ! command -v python3 >/dev/null 2>&1; then
   exit 1
 fi
 if [ $# -eq 0 ]; then
-  python3 -m memory_vault --help
+  python3 pack_entry.py
   echo ""
   echo "提示：在终端运行 ./start-mac.command [参数]，或把参数加在后面。"
 else

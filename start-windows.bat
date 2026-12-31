@@ -12,7 +12,7 @@ if errorlevel 1 (
   exit /b 1
 )
 if "%~1"=="" (
-  %PY% -m memory_vault --help
+  %PY% pack_entry.py
   echo.
   echo 提示：把文件拖到本脚本上可直接处理；或在命令行运行 start-windows.bat [参数]
   pause

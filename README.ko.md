@@ -1,5 +1,7 @@
 # memory-vault
 
+> 🖥️ **图形窗口版**：下载 Releases 的 `memory-vault-windows.exe` 后**双击即打开窗口**，填好点按钮就能用，无需命令行；带参数运行仍是原命令行。源码双击 `start-windows.bat` / `start-mac.command` 也打开窗口。
+
 [English](README.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
 > 로컬 두 번째 뇌: 노트를 가져오고, 검색하고, 질문하세요. 답은 당신 자신의 글에서 출처와 함께 추출됩니다. 네트워크 없음, 계정 없음, 의존성 없음.
