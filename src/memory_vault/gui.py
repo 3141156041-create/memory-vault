@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-7c7262d2-9e0fa62d
 """memory-vault · 本地第二大脑 图形界面：双击 exe 打开窗口；带参数运行时仍走命令行（见 pack_entry.py）。"""
 from __future__ import annotations
 

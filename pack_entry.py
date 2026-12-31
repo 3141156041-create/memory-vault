@@ -1,8 +1,27 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-7c7262d2-9e0fa62d
 """打包入口：双击（无参数）打开图形窗口；带参数走原命令行。"""
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
+
+# 代码保护：发布包内有加密载荷时先校验签名再解密加载（篡改拒绝启动）；
+# 源码运行无载荷则跳过，走 src/ 正常导入。
+try:
+    import protected_loader as _protected_loader
+    _protected_loader.install()
+except ModuleNotFoundError:
+    pass
+except Exception as _protected_exc:
+    try:
+        with open(os.path.join(os.path.dirname(
+                os.path.abspath(sys.argv[0])), "memory-vault.log"),
+                "a", encoding="utf-8") as _f:
+            _f.write("protected payload rejected: %s\n" % _protected_exc)
+    except Exception:
+        pass
+    raise SystemExit(1)
 
 
 def _attach_console():
@@ -26,6 +45,19 @@ def _attach_console():
 
 def main():
     args = sys.argv[1:]
+    if args and args[0] in ("--about", "--verify-integrity"):
+        _attach_console()
+        from memory_vault.provenance import about_text, verify_manifest
+        print(about_text())
+        if args[0] == "--verify-integrity":
+            import os as _os
+            _root = _os.path.dirname(_os.path.abspath(__file__))
+            _ok, _problems = verify_manifest(_root)
+            print("Integrity:", "OK" if _ok else "FAILED")
+            for _p in _problems:
+                print(" -", _p)
+            return 0 if _ok else 1
+        return 0
     if args == ["--self-test"]:
         from memory_vault.webui import self_test
         return self_test()

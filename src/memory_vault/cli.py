@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-7c7262d2-9e0fa62d
 """Command-line interface.
 
 Language resolution order: ``--lang`` flag > ``MEMORY_VAULT_LANG``

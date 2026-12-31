@@ -87,3 +87,9 @@ python3 -m unittest discover -s tests -v   # 37 tests, stdlib only
 ```
 
 MIT —— 见 [LICENSE](LICENSE)。
+
+## 版权与许可证
+
+Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)。MIT 许可证（见 `LICENSE`）；使用与分发
+必须保留版权声明与水印（`MUSE-WM-7c7262d2-9e0fa62d`），名称/图标不随 MIT 授权。详见
+`NOTICE.md`；防篡改校验：`python pack_entry.py --verify-integrity`。

@@ -87,3 +87,10 @@ python3 -m unittest discover -s tests -v   # 37 tests, stdlib only
 ```
 
 MIT — see [LICENSE](LICENSE).
+
+## Copyright & License
+
+Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create). Licensed under the MIT License (see
+`LICENSE`); copyright notice and watermark (`MUSE-WM-7c7262d2-9e0fa62d`) must be retained.
+Name/icon are not licensed under MIT. See `NOTICE.md`; verify integrity
+with `python pack_entry.py --verify-integrity`.
