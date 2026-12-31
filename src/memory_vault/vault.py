@@ -253,6 +253,41 @@ class Vault:
         return note
 
     # -- import ------------------------------------------------------------
+    def import_texts(
+        self,
+        items: list[tuple[str, str]],
+        tags: list[str] | None = None,
+    ) -> ImportReport:
+        """Import ``(filename, text)`` pairs (window file picker upload).
+
+        Same duplicate rules as :meth:`import_paths`; the original
+        filename is kept as the note's source.
+        """
+        self.require()
+        report = ImportReport()
+        known_hashes = {_content_hash(n.body) for n in self.list_notes()}
+        for name, text in items:
+            path = Path(name)
+            if path.suffix.lower() not in SUPPORTED_SUFFIXES:
+                report.errors.append((path, "unsupported"))
+                continue
+            meta, body, _ = parse_frontmatter(text)
+            body = body.strip()
+            if not body:
+                report.skipped.append(path)
+                continue
+            digest = _content_hash(body)
+            if digest in known_hashes:
+                report.skipped.append(path)
+                continue
+            title = meta.get("title") or extract_title(body, path.stem)
+            note_tags = list(dict.fromkeys(
+                (tags or []) + _parse_tags(meta.get("tags", ""))))
+            note = self._write_note(title, body, note_tags, source=name)
+            known_hashes.add(digest)
+            report.imported.append(note)
+        return report
+
     def import_paths(
         self,
         paths: list[str | Path],

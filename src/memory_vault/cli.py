@@ -72,6 +72,10 @@ def build_parser(lang: str) -> argparse.ArgumentParser:
 
     p_stats = sub.add_parser("stats", help=t(lang, "help_stats"))
     p_stats.add_argument("--json", action="store_true")
+
+    p_update = sub.add_parser("update", help=t(lang, "help_update"))
+    p_update.add_argument("--check", action="store_true",
+                          help="only check, do not download")
     return parser
 
 
@@ -108,6 +112,29 @@ def main(argv: list[str] | None = None) -> int:
 
 def _dispatch(args: argparse.Namespace, vault: Vault, lang: str) -> int:
     command = args.command
+
+    if command == "update":
+        from . import updates
+        info = updates.check_software_update()
+        if info["error"]:
+            print(t(lang, "update_failed", error=info["error"]),
+                  file=sys.stderr)
+            return 1
+        if not info["update"]:
+            print(t(lang, "up_to_date", current=info["current"]))
+            return 0
+        print(t(lang, "update_available", latest=info["latest"],
+                current=info["current"]))
+        if args.check:
+            print(info["url"])
+            return 0
+        if not info["asset"]:
+            print(t(lang, "update_no_asset", url=info["url"]),
+                  file=sys.stderr)
+            return 1
+        path = updates.download_update(info["asset"])
+        print(t(lang, "update_downloaded", path=path))
+        return 0
 
     if command == "init":
         created = vault.init(lang=lang)

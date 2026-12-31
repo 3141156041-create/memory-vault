@@ -11,7 +11,7 @@
 - 打包与发布说明见 [PACKAGING.md](PACKAGING.md)。
 
 
-> A local second brain: import your notes, search them, and ask questions — answered from your own words, with citations. No network, no account, no dependencies.
+> A local second brain: import your notes, search them, and ask questions — answered from your own words, with citations. No account, no dependencies; notes never leave your computer (the only network use is the optional update check).
 
 ## Features
 
@@ -20,7 +20,9 @@
 - **Ask with citations** — extractive Q&A: answer sentences are lifted verbatim from your notes, each cited as `file:line`. It cannot invent a memory you never wrote.
 - **Plain Markdown vault** — notes stay as readable `.md` files with frontmatter (title, tags, source). No database, no lock-in.
 - **10 languages** — `--lang zh|en|ja|ko|es|fr|de|pt|ru|ar` switches the whole CLI; the vault remembers your choice.
-- **Zero dependencies** — Python 3.10+ standard library only. Nothing ever leaves your machine.
+- **Clean window, auto-detect** — double-click opens a minimal window that auto-detects your existing vault and shows its stats; no vault yet? One click sets one up, then one-click import (files/folder/path), add, search and cited Q&A. 10 languages, dark mode follows the system.
+- **Online updates** — the window checks GitHub Releases on open (banner + one-click download of your system's package; sidebar button re-checks; offline never blocks opening). CLI: `memory-vault update` (`--check` to only check).
+- **Zero dependencies** — Python 3.10+ standard library only. Your notes never leave your machine.
 
 ## Quick start
 
@@ -56,6 +58,7 @@ vault's saved language is used otherwise).
 | `memory-vault search <query...>` | TF-IDF full-text search (`-k`, `--json`) |
 | `memory-vault ask <question...>` | Ask a question, cited answer (`-k`, `--json`) |
 | `memory-vault stats` | Note / character / tag statistics |
+| `memory-vault update` | Check GitHub Releases and download the new version (`--check` = check only) |
 
 ## How it works
 
@@ -75,7 +78,7 @@ memory-vault/
 
 ## Privacy & limits
 
-Everything runs locally; there is no telemetry and no network code at all. Answers are extractive, not generated — if your notes don't contain the answer, it says so instead of guessing. Semantic/embedding search and PDF import are intentionally out of scope for this MVP.
+Everything runs locally; there is no telemetry, and the only network code is the optional software-update check against this project's GitHub Releases (notes are never uploaded). Answers are extractive, not generated — if your notes don't contain the answer, it says so instead of guessing. Semantic/embedding search and PDF import are intentionally out of scope for this MVP.
 
 ## Development
 
