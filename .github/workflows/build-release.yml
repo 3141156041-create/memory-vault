@@ -24,10 +24,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyinstaller
+      - name: Build protected payload
+        shell: bash
+        run: |
+          python tools/protect_build.py build
+          python tools/protect_build.py verify
       - name: Build single-file binary
         shell: bash
         run: |
-          pyinstaller --onefile --windowed --name memory-vault --paths src pack_entry.py
+          sep=":"; [ "$RUNNER_OS" = "Windows" ] && sep=";"
+          args=()
+          while IFS= read -r m; do [ -n "$m" ] && args+=(--hidden-import "$m"); done < build/protected/hidden_imports.txt
+          pyinstaller --onefile --windowed --name memory-vault --paths src --exclude-module memory_vault --add-data "build/protected/payload.bin${sep}protected" --add-data "build/protected/manifest.json${sep}protected" "${args[@]}" pack_entry.py
           ls dist
       - name: Rename artifact
         shell: bash
@@ -38,6 +46,12 @@ jobs:
           else
             cp dist/memory-vault* release/${{ matrix.artifact }}
           fi
+          python - <<'PY'
+          import hashlib, pathlib
+          for p in sorted(pathlib.Path('release').iterdir()):
+              if p.is_file() and not p.name.endswith('.sha256'):
+                  p.with_name(p.name + '.sha256').write_text(hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.name + '\n')
+          PY
           ls -la release
       - uses: actions/upload-artifact@v4
         with:
