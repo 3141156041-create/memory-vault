@@ -2,6 +2,13 @@
 
 [English](README.md) · **中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+## 📥 下载直接使用 / Download & run
+
+- **免安装版**：到本仓库 **Releases** 下载 `memory-vault-windows.exe`（Windows）/ `memory-vault-macos` / `memory-vault-linux`，双击即用，无需 Python。
+- **源码一键启动**（需 Python 3.10+）：Windows 双击 `start-windows.bat`，macOS 双击 `start-mac.command`，Linux 运行 `./start-linux.sh`。
+- 打包与发布说明见 [PACKAGING.md](PACKAGING.md)。
+
+
 > 本地第二大脑：导入你的笔记、全文检索、提问问答——答案摘自你自己的文字，并带出处。不联网、不要账号、零依赖。
 
 ## 功能
