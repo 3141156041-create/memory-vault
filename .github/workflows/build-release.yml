@@ -8,6 +8,7 @@ permissions:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: windows-latest
@@ -32,13 +33,18 @@ jobs:
         shell: bash
         run: |
           mkdir -p release
-          cp dist/memory-vault* release/${{ matrix.artifact }} 2>/dev/null || cp dist/* release/${{ matrix.artifact }}
+          if [ -d dist/memory-vault.app ]; then
+            ditto -c -k --keepParent dist/memory-vault.app release/${{ matrix.artifact }}.zip
+          else
+            cp dist/memory-vault* release/${{ matrix.artifact }}
+          fi
+          ls -la release
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
-          path: release/${{ matrix.artifact }}
+          path: release/*
       - name: Publish to GitHub Release (on tag)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: release/${{ matrix.artifact }}
+          files: release/*
