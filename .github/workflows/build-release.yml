@@ -1,0 +1,44 @@
+name: Build downloadable binaries
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: memory-vault-windows.exe
+          - os: macos-latest
+            artifact: memory-vault-macos
+          - os: ubuntu-latest
+            artifact: memory-vault-linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - name: Build single-file binary
+        shell: bash
+        run: |
+          pyinstaller --onefile --name memory-vault --paths src pack_entry.py
+          ls dist
+      - name: Rename artifact
+        shell: bash
+        run: |
+          mkdir -p release
+          cp dist/memory-vault* release/${{ matrix.artifact }} 2>/dev/null || cp dist/* release/${{ matrix.artifact }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: release/${{ matrix.artifact }}
+      - name: Publish to GitHub Release (on tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/${{ matrix.artifact }}
