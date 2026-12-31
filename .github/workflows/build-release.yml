@@ -26,7 +26,7 @@ jobs:
       - name: Build single-file binary
         shell: bash
         run: |
-          pyinstaller --onefile --name memory-vault --paths src pack_entry.py
+          pyinstaller --onefile --windowed --name memory-vault --paths src pack_entry.py
           ls dist
       - name: Rename artifact
         shell: bash
