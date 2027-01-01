@@ -97,7 +97,7 @@ class WebuiTest(unittest.TestCase):
             base = f"http://127.0.0.1:{srv.server_address[1]}"
             with urllib.request.urlopen(base + "/", timeout=5) as r:
                 self.assertEqual(r.status, 200)
-                self.assertIn("Memory Vault", r.read().decode("utf-8"))
+                self.assertIn(webui.TITLE, r.read().decode("utf-8"))
             with urllib.request.urlopen(base + "/api/state", timeout=5) as r:
                 data = json.loads(r.read().decode("utf-8"))
             self.assertEqual(data["vault"]["notes"], 1)

@@ -423,7 +423,7 @@ def self_test():
                 base = f"http://127.0.0.1:{srv.server_address[1]}"
                 with urllib.request.urlopen(base + "/", timeout=10) as resp:
                     assert resp.status == 200
-                    assert "Memory Vault" in resp.read().decode("utf-8")
+                    assert TITLE in resp.read().decode("utf-8")
                 with urllib.request.urlopen(base + "/api/state",
                                             timeout=10) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
