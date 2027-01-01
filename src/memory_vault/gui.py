@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .cli import main as _cli_main
 
-TITLE = 'memory-vault · 本地第二大脑'
+TITLE = '本地第二大脑'
 SUBTITLE = '笔记全存本地：导入 txt/md、搜索、带出处问答。先点初始化，再导入或新增笔记。'
 FIELDS = [{'key': 'vault', 'label': '笔记库文件夹', 'kind': 'path_dir', 'default': '~/memory-vault'}, {'key': 'import_path', 'label': '要导入的文件/文件夹', 'kind': 'path_any'}, {'key': 'title', 'label': '新笔记标题'}, {'key': 'content', 'label': '新笔记内容', 'kind': 'text', 'height': 4}, {'key': 'query', 'label': '搜索/提问'}]
 ACTIONS = [('init', '初始化笔记库', True), ('list', '笔记列表', False), ('import', '导入笔记', True), ('add', '新增笔记', True), ('search', '🔍 搜索', False), ('ask', '带出处问答', False), ('stats', '统计', False)]  # (id, 按钮文字, 是否需确认)

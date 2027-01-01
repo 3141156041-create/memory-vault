@@ -5,5 +5,5 @@
 from .search import TFIDFIndex
 from .vault import Note, Vault, VaultError
 
-__version__ = "0.3.2"
+__version__ = "0.3.4"
 __all__ = ["Note", "TFIDFIndex", "Vault", "VaultError", "__version__"]

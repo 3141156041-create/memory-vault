@@ -23,7 +23,7 @@ _KEYS = [
     "added_done", "removed_done", "init_done", "failed", "chars_unit",
 ]
 _ROWS = {
-    "zh-CN": ["记忆库", "本地第二大脑 · 导入笔记 · 搜索 · 带出处问答",
+    "zh-CN": ["本地第二大脑", "本地第二大脑 · 导入笔记 · 搜索 · 带出处问答",
               "笔记", "搜索", "问答", "正在自动检测本机记忆库…", "重新检测",
               "这台电脑的记忆库", "已检测到记忆库", "还没检测到记忆库",
               "笔记", "字符", "标签", "一键初始化记忆库",
@@ -40,7 +40,7 @@ _ROWS = {
               "版本", "全部在本机运行，不上传任何数据", "语言",
               "导入完成：新增 {imported}，跳过重复 {skipped}，失败 {errors}",
               "笔记已添加", "笔记已删除", "记忆库已就绪", "操作失败，请重试", "字"],
-    "en": ["Memory Vault", "Local second brain · import · search · cited Q&A",
+    "en": ["Local Second Brain", "Local second brain · import · search · cited Q&A",
            "Notes", "Search", "Ask", "Detecting your vault on this computer…",
            "Re-detect", "Vault on this computer", "Vault found", "No vault yet",
            "Notes", "Characters", "Tags", "Set up your vault in one click",
@@ -60,7 +60,7 @@ _ROWS = {
            "Import done: {imported} added, {skipped} duplicates skipped, {errors} failed",
            "Note added", "Note removed", "Vault is ready",
            "Something failed — please retry", "chars"],
-    "ja": ["メモリボールト", "ローカルの第二の脳 · 取り込み · 検索 · 出典付き質問",
+    "ja": ["ローカル第二の脳", "ローカルの第二の脳 · 取り込み · 検索 · 出典付き質問",
            "ノート", "検索", "質問", "このPCのボールトを検出中…", "再検出",
            "このPCのボールト", "ボールトを検出しました", "ボールトはまだありません",
            "ノート", "文字", "タグ", "ワンクリックでボールトを作成",
@@ -81,7 +81,7 @@ _ROWS = {
            "取り込み完了：追加 {imported}、重複スキップ {skipped}、失敗 {errors}",
            "ノートを追加しました", "ノートを削除しました", "ボールトの準備完了",
            "失敗しました — 再試行してください", "文字"],
-    "ko": ["메모리 볼트", "로컬 두 번째 뇌 · 가져오기 · 검색 · 출처 있는 질문",
+    "ko": ["로컬 두 번째 뇌", "로컬 두 번째 뇌 · 가져오기 · 검색 · 출처 있는 질문",
            "노트", "검색", "질문", "이 컴퓨터의 볼트 감지 중…", "다시 감지",
            "이 컴퓨터의 볼트", "볼트를 찾았습니다", "아직 볼트가 없습니다",
            "노트", "문자", "태그", "원클릭으로 볼트 만들기",
@@ -101,7 +101,7 @@ _ROWS = {
            "가져오기 완료: 추가 {imported}, 중복 건너뜀 {skipped}, 실패 {errors}",
            "노트 추가됨", "노트 삭제됨", "볼트 준비 완료",
            "실패했습니다 — 다시 시도하세요", "자"],
-    "es": ["Bóveda de memoria", "Segundo cerebro local · importar · buscar · preguntas con citas",
+    "es": ["Segundo cerebro local", "Segundo cerebro local · importar · buscar · preguntas con citas",
            "Notas", "Buscar", "Preguntar", "Detectando tu bóveda en este equipo…",
            "Volver a detectar", "Bóveda en este equipo", "Bóveda encontrada",
            "Aún no hay bóveda", "Notas", "Caracteres", "Etiquetas",
@@ -125,7 +125,7 @@ _ROWS = {
            "Importación lista: {imported} añadidas, {skipped} duplicadas omitidas, {errors} errores",
            "Nota añadida", "Nota eliminada", "Bóveda lista",
            "Algo falló: inténtalo de nuevo", "caracteres"],
-    "fr": ["Coffre mémoire", "Second cerveau local · importer · chercher · questions sourcées",
+    "fr": ["Second cerveau local", "Second cerveau local · importer · chercher · questions sourcées",
            "Notes", "Rechercher", "Demander",
            "Détection de votre coffre sur cet ordinateur…", "Redétecter",
            "Coffre sur cet ordinateur", "Coffre trouvé", "Pas encore de coffre",
@@ -149,7 +149,7 @@ _ROWS = {
            "Import terminé : {imported} ajoutées, {skipped} doublons ignorés, {errors} erreurs",
            "Note ajoutée", "Note supprimée", "Coffre prêt",
            "Échec — réessayez", "caractères"],
-    "de": ["Memory Vault", "Lokales zweites Gehirn · importieren · suchen · Fragen mit Quellen",
+    "de": ["Lokales Zweitgehirn", "Lokales zweites Gehirn · importieren · suchen · Fragen mit Quellen",
            "Notizen", "Suchen", "Fragen", "Vault auf diesem Rechner wird erkannt…",
            "Erneut erkennen", "Vault auf diesem Rechner", "Vault gefunden",
            "Noch kein Vault", "Notizen", "Zeichen", "Tags",
@@ -174,7 +174,7 @@ _ROWS = {
            "Import fertig: {imported} hinzugefügt, {skipped} Duplikate übersprungen, {errors} Fehler",
            "Notiz hinzugefügt", "Notiz entfernt", "Vault ist bereit",
            "Fehlgeschlagen — bitte erneut versuchen", "Zeichen"],
-    "pt": ["Cofre de memória", "Segundo cérebro local · importar · pesquisar · perguntas com citações",
+    "pt": ["Segundo cérebro local", "Segundo cérebro local · importar · pesquisar · perguntas com citações",
            "Notas", "Pesquisar", "Perguntar",
            "Detectando seu cofre neste computador…", "Detectar de novo",
            "Cofre neste computador", "Cofre encontrado", "Ainda sem cofre",
@@ -198,7 +198,7 @@ _ROWS = {
            "Importação pronta: {imported} adicionadas, {skipped} duplicadas ignoradas, {errors} erros",
            "Nota adicionada", "Nota excluída", "Cofre pronto",
            "Algo falhou — tente de novo", "caracteres"],
-    "ru": ["Хранилище памяти", "Локальный второй мозг · импорт · поиск · вопросы с источниками",
+    "ru": ["Локальный второй мозг", "Локальный второй мозг · импорт · поиск · вопросы с источниками",
            "Заметки", "Поиск", "Вопрос", "Определение хранилища на этом компьютере…",
            "Определить снова", "Хранилище на этом компьютере",
            "Хранилище найдено", "Хранилища пока нет", "Заметок", "Символов",
@@ -222,7 +222,7 @@ _ROWS = {
            "Импорт готов: добавлено {imported}, пропущено дублей {skipped}, ошибок {errors}",
            "Заметка добавлена", "Заметка удалена", "Хранилище готово",
            "Не удалось — попробуйте ещё раз", "символов"],
-    "ar": ["خزنة الذاكرة", "دماغ ثانٍ محلي · استيراد · بحث · أسئلة مع المصادر",
+    "ar": ["العقل الثاني المحلي", "دماغ ثانٍ محلي · استيراد · بحث · أسئلة مع المصادر",
            "الملاحظات", "بحث", "اسأل", "جارٍ كشف خزنتك على هذا الحاسوب…",
            "إعادة الكشف", "الخزنة على هذا الحاسوب", "تم العثور على الخزنة",
            "لا خزنة بعد", "الملاحظات", "الأحرف", "الوسوم",
@@ -253,7 +253,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Memory Vault</title>
+<title>本地第二大脑</title>
 <link rel="icon" href="data:image/svg+xml,__ICON_URI__">
 <style>
 :root{--bg:#fff;--side:#f5f5f7;--text:#1d1d1f;--sub:#86868b;--line:#e8e8ed;
@@ -416,7 +416,7 @@ function renderSide(){
   const u = ui();
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  $("#btitle").textContent = u.title; $("#bsub").textContent = u.sub;
+  document.title = u.title; $("#btitle").textContent = u.title; $("#bsub").textContent = u.sub;
   $("#nav").innerHTML = [["notes","▦"],["search","⌕"],["ask","✎"]]
     .map(([k,ic])=>`<button class="nav ${view.kind===k?"on":""}" data-nav="${k}">
       <span>${ic}</span>${esc(u["nav_"+k])}</button>`).join("");
